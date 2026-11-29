@@ -22,9 +22,9 @@
       speed: { std: 'за тиждень', fast: 'за 3 дні' },
       days: { std: '≈ 7 днів', fast: '≈ 3 дні', appStd: 'від 2 тижнів', appFast: 'за домовленістю' },
       note: {
-        bot: 'Простий бот: меню, сценарії і сповіщення вам у чат. Точну суму назвемо після короткої розмови.',
-        landing: 'Дизайн, адаптив під телефони, форма заявки й базове SEO. Точну суму назвемо після короткої розмови.',
-        app: 'Кілька сторінок, оплати, кабінет чи адмінка. Точну суму назвемо після короткої розмови.'
+        bot: 'Простий бот: кнопки, готові відповіді й повідомлення вам про нових клієнтів. Точну суму назвемо після короткої розмови.',
+        landing: 'Дизайн, зручний вигляд на телефоні, форма заявки й налаштування для Google. Точну суму назвемо після короткої розмови.',
+        app: 'Кілька сторінок, онлайн-оплата, кабінет для клієнтів чи панель керування. Точну суму назвемо після короткої розмови.'
       },
       tgMsg: function (t, s, p) { return 'Привіт! Хочу обговорити проєкт: ' + t + ', ' + s + '. Орієнтовно ' + p + '.'; },
       send: 'Надсилаємо…',
@@ -39,9 +39,9 @@
       speed: { std: 'in a week', fast: 'in 3 days' },
       days: { std: '≈ 7 days', fast: '≈ 3 days', appStd: 'from 2 weeks', appFast: 'by agreement' },
       note: {
-        bot: 'A simple bot: menus, flows and notifications to your chat. We’ll name the exact amount after a short call.',
-        landing: 'Design, mobile layout, a lead form and basic SEO. We’ll name the exact amount after a short call.',
-        app: 'Several pages, payments, user accounts or an admin panel. We’ll name the exact amount after a short call.'
+        bot: 'A simple bot: buttons, ready replies and a message to you about every new customer. We’ll name the exact amount after a short call.',
+        landing: 'Design, a good look on phones, a lead form and setup for Google. We’ll name the exact amount after a short call.',
+        app: 'Several pages, online payments, a customer account area or a control panel. We’ll name the exact amount after a short call.'
       },
       tgMsg: function (t, s, p) { return 'Hi! I’d like to discuss a project: ' + t + ', ' + s + '. Roughly ' + p + '.'; },
       send: 'Sending…',
