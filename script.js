@@ -63,6 +63,7 @@
     if (themeBtn) { themeBtn.setAttribute('aria-label', T[l].theme); themeBtn.title = T[l].theme; }
     if (burger) burger.setAttribute('aria-label', T[l].menu);
     updateCalc(false);
+    renderOrbitCard(false);
     store.set('lang', l);
   }
 
@@ -107,6 +108,135 @@
   if (calc) {
     calc.addEventListener('change', function () { updateCalc(true); });
     calc.addEventListener('submit', function (e) { e.preventDefault(); });
+  }
+
+  /* ---------- works: products orbiting the μ planet ---------- */
+  var ICON = {
+    sp: '<svg viewBox="0 0 24 24" fill="none" stroke="#3BE37A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg>',
+    pc: '<svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-20 12 12)"/></svg>',
+    s1: '1%',
+    sm: '<svg viewBox="0 0 24 24" fill="#FFFFFF"><path d="M2.5 11.3 21.5 3.5l-3.5 17-5.8-4.4-3.2 3 .5-5.1 7.9-7.2-10 6.3z"/></svg>'
+  };
+  // Launch dates are placeholders until the real ones are known.
+  var ORBIT = [
+    { id: 'pc', ring: 0, a: 62, glow: 'rgba(255,170,50,.55)', tags: ['Python', 'Aiogram', 'Crypto Bot'],
+      uk: { name: 'PlanetCash Shop', type: 'Telegram-бот', date: 'лютий 2026', d: 'Маркетплейс цифрових товарів. Гроші покупця чекають у холді, поки він не підтвердить, що отримав товар.' },
+      en: { name: 'PlanetCash Shop', type: 'Telegram bot', date: 'February 2026', d: 'A marketplace for digital goods. The buyer’s money is held until they confirm they received the item.' } },
+    { id: 'sp', ring: 0, a: 192, glow: 'rgba(59,227,122,.5)', tags: ['Python', 'Django', 'React'], link: 'https://sprotrade.mudev.agency',
+      uk: { name: 'SproTrade', type: 'Telegram Mini App + бот', date: 'березень 2026', d: 'Навчальна платформа з трейдингу всередині Telegram: курси модуль за модулем, AI-помічник і автоматичний доступ до закритої спільноти після оплати.' },
+      en: { name: 'SproTrade', type: 'Telegram Mini App + bot', date: 'March 2026', d: 'A trading education platform inside Telegram: step-by-step courses, an AI assistant and automatic access to the private community after payment.' } },
+    { id: 'next', ring: 0, a: 292, next: true,
+      uk: { name: 'Ваш проєкт', type: 'Наступний запуск', date: 'наступний запуск', d: 'Наступний запуск може бути вашим. Напишіть, що потрібно зробити, і ми назвемо ціну й строк.' },
+      en: { name: 'Your project', type: 'Next launch', date: 'next launch', d: 'The next launch could be yours. Tell us what you need and we’ll name the price and timeline.' } },
+    { id: 's1', ring: 1, a: 100, glow: 'rgba(255,255,255,.45)', tags: ['TradingView', 'Python', 'Aiogram'],
+      uk: { name: 'SOCAROVSKIY 1%', type: 'Telegram-бот', date: 'січень 2026', d: 'Миттєвий теханаліз: бот бере дані TradingView для пари й таймфрейму і надсилає сигнал разом із графіком.' },
+      en: { name: 'SOCAROVSKIY 1%', type: 'Telegram bot', date: 'January 2026', d: 'Instant technical analysis: the bot takes TradingView data for a pair and timeframe and sends a signal with a chart.' } },
+    { id: 'sm', ring: 1, a: 325, glow: 'rgba(139,124,246,.55)', tags: ['Python', 'Telethon', 'PostgreSQL'],
+      uk: { name: 'Smart Messenger Automator', type: 'Telegram-бот', date: 'листопад 2025', d: 'Розсилки тексту, медіа, кружечків і голосових у вибрані групи чатів від імені користувача.' },
+      en: { name: 'Smart Messenger Automator', type: 'Telegram bot', date: 'November 2025', d: 'Sends text, media, video notes and voice messages to chosen group chats on the user’s behalf.' } }
+  ];
+  var OL = { uk: { launch: 'запуск', open: 'Відкрити', write: 'Написати в Telegram' },
+             en: { launch: 'launched', open: 'Open', write: 'Message us on Telegram' } };
+  var orbitEl = $('#orbit'), ocard = $('#ocard'), sats = [], sel = 0, hover = false;
+
+  function renderOrbitCard(swap) {
+    if (!ocard || !sats.length) return;
+    var p = ORBIT[sel], t = p[lang], L = OL[lang], html;
+    if (p.next) {
+      html = '<p class="kicker">' + t.type + '</p><h3>' + t.name + '</h3><p class="d">' + t.d + '</p>' +
+        '<a class="btn btn--sm" href="' + TG + '" target="_blank" rel="noopener">' + L.write + '</a>';
+    } else {
+      html = '<p class="kicker">' + t.type + ', ' + L.launch + ': ' + t.date + '</p><h3>' + t.name + '</h3><p class="d">' + t.d + '</p>' +
+        '<ul class="tags">' + p.tags.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+        (p.link ? '<a class="btn btn--ghost btn--sm" href="' + p.link + '" target="_blank" rel="noopener">' + L.open + ' ' + t.name + '</a>' : '');
+    }
+    sats.forEach(function (s, i) {
+      var q = ORBIT[i], tt = q[lang];
+      s.querySelector('b').textContent = tt.name;
+      s.querySelector('small').textContent = tt.date;
+      s.setAttribute('aria-label', q.next ? tt.name : tt.name + ', ' + L.launch + ': ' + tt.date);
+    });
+    if (swap) {
+      ocard.classList.add('swap');
+      setTimeout(function () { ocard.innerHTML = html; ocard.classList.remove('swap'); }, 150);
+    } else ocard.innerHTML = html;
+  }
+
+  if (orbitEl) {
+    var rings = $('#rings'), ells = rings.querySelectorAll('ellipse');
+    var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var selectSat = function (i) {
+      if (i === sel) return;
+      sel = i;
+      sats.forEach(function (s, j) { s.classList.toggle('is-sel', j === sel); });
+      renderOrbitCard(!reduceMotion);
+    };
+    ORBIT.forEach(function (p, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sat' + (p.next ? ' sat--next' : '');
+      if (p.glow) b.style.setProperty('--glow', p.glow);
+      b.innerHTML = '<span class="sat__ic' + (p.next ? '' : ' ic-' + p.id) + '" aria-hidden="true">' + (p.next ? '+' : ICON[p.id]) + '</span>' +
+        '<span class="sat__lbl"><b></b><small></small></span>';
+      b.addEventListener('mouseenter', function () { hover = true; selectSat(i); });
+      b.addEventListener('mouseleave', function () { hover = false; });
+      b.addEventListener('focus', function () { hover = true; selectSat(i); });
+      b.addEventListener('blur', function () { hover = false; });
+      b.addEventListener('click', function () { selectSat(i); });
+      orbitEl.appendChild(b);
+      sats.push(b);
+    });
+    sats[sel].classList.add('is-sel');
+    renderOrbitCard(false);
+
+    var rot = [0, 0], speed = [0.00009, 0.00014];
+    var spawn = reduceMotion ? 1 : 0, spawnAt = 0, last = 0, running = false, visible = false;
+    var geo = function () {
+      var w = orbitEl.clientWidth, h = orbitEl.clientHeight, m = w < 700;
+      return { w: w, h: h, cx: w / 2, cy: h / 2,
+        r: [{ rx: w * (m ? 0.44 : 0.45), ry: h * (m ? 0.4 : 0.32) }, { rx: w * (m ? 0.27 : 0.275), ry: h * (m ? 0.24 : 0.195) }] };
+    };
+    var draw = function () {
+      var g = geo();
+      rings.setAttribute('viewBox', '0 0 ' + g.w + ' ' + g.h);
+      for (var k = 0; k < 2; k++) {
+        ells[k].setAttribute('cx', g.cx); ells[k].setAttribute('cy', g.cy);
+        ells[k].setAttribute('rx', g.r[k].rx); ells[k].setAttribute('ry', g.r[k].ry);
+      }
+      sats.forEach(function (s, i) {
+        var p = ORBIT[i], r = g.r[p.ring], ang = p.a * Math.PI / 180 + rot[p.ring];
+        var tx = g.cx + r.rx * Math.cos(ang), ty = g.cy + r.ry * Math.sin(ang);
+        var sp = Math.min(Math.max((spawn - i * 0.1) / 0.6, 0), 1), e = 1 - Math.pow(1 - sp, 3);
+        var depth = (Math.sin(ang) + 1) / 2, sc = (0.78 + depth * 0.22) * (0.4 + 0.6 * e);
+        var half = s.firstChild.offsetWidth / 2;
+        s.style.transformOrigin = half + 'px 50%';
+        s.style.transform = 'translate(' + (g.cx + (tx - g.cx) * e - half) + 'px,' + (g.cy + (ty - g.cy) * e - half) + 'px) scale(' + sc + ')';
+        s.style.opacity = String(e * (0.5 + depth * 0.5));
+        s.style.zIndex = depth > 0.5 ? 10 : 2;
+      });
+    };
+    var tick = function (t) {
+      if (!visible) { running = false; last = 0; return; }
+      var dt = last ? Math.min(t - last, 50) : 0; last = t;
+      if (spawn < 1) spawn = Math.min(Math.max((t - spawnAt) / 1600, 0), 1);
+      if (!hover && spawn >= 1) { rot[0] += dt * speed[0]; rot[1] += dt * speed[1]; }
+      draw();
+      requestAnimationFrame(tick);
+    };
+    draw();
+    addEventListener('resize', draw);
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      spawn = 1; draw();
+    } else {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          visible = e.isIntersecting;
+          if (!visible) return;
+          if (!orbitEl.classList.contains('in')) { orbitEl.classList.add('in'); spawnAt = performance.now() + 450; }
+          if (!running) { running = true; requestAnimationFrame(tick); }
+        });
+      }, { threshold: 0.25 }).observe(orbitEl);
+    }
   }
 
   if (btnLang) btnLang.addEventListener('click', function () { setLang(lang === 'uk' ? 'en' : 'uk'); });
