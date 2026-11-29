@@ -165,7 +165,7 @@
         .then(function (text) {
           var json = null;
           try { json = JSON.parse(text); } catch (err) {}
-          if (json && (json.result === 'error' || json.ok === false)) throw new Error('script error');
+          if (json && (json.status === 'error' || json.result === 'error' || json.ok === false)) throw new Error('script error');
           say(T[lang].ok, 'ok'); form.reset();
           (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form_service: data.service || '' });
         })
