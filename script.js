@@ -85,9 +85,9 @@
   /* ---------- calculator ---------- */
   var calc = $('#calc');
   var PRICES = {
-    bot: { std: ['$50', 'std', true], fast: ['$70', 'fast', true] },
-    landing: { std: ['$70–100', 'std', false], fast: ['$100–140', 'fast', false] },
-    app: { std: ['$200', 'appStd', true], fast: ['$280', 'appFast', true] }
+    bot: { std: ['$35', 'std', true], fast: ['$49', 'fast', true] },
+    landing: { std: ['$49–70', 'std', false], fast: ['$70–98', 'fast', false] },
+    app: { std: ['$140', 'appStd', true], fast: ['$196', 'appFast', true] }
   };
   function updateCalc(animate) {
     if (!calc) return;
