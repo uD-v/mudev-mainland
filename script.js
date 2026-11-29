@@ -162,7 +162,7 @@
   }
 
   if (orbitEl) {
-    var rings = $('#rings'), ells = rings.querySelectorAll('ellipse');
+    var rings = $('#rings'), ells = rings.querySelectorAll('ellipse'), planetEl = orbitEl.querySelector('.planet');
     var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var selectSat = function (i) {
       if (i === sel) return;
@@ -191,9 +191,17 @@
     var rot = [0, 0], speed = [0.00009, 0.00014];
     var spawn = reduceMotion ? 1 : 0, spawnAt = 0, last = 0, running = false, visible = false;
     var geo = function () {
-      var w = orbitEl.clientWidth, h = orbitEl.clientHeight, m = w < 700;
+      var w = orbitEl.clientWidth, h = orbitEl.clientHeight;
+      if (w < 700) {
+        /* phones: size both rings from the width, tilted flat (ry = 0.7 rx),
+           instead of tall eggs stretched by the section height */
+        var ic = sats[0].firstChild.offsetWidth, pr = planetEl.offsetWidth / 2, tilt = 0.7;
+        var ro = w / 2 - ic / 2 - 2, ri = Math.max(pr + ic / 2 + 8, ro * 0.6);
+        return { w: w, h: h, cx: w / 2, cy: h / 2,
+          r: [{ rx: ro, ry: ro * tilt }, { rx: ri, ry: ri * tilt }] };
+      }
       return { w: w, h: h, cx: w / 2, cy: h / 2,
-        r: [{ rx: w * (m ? 0.44 : 0.45), ry: h * (m ? 0.4 : 0.32) }, { rx: w * (m ? 0.27 : 0.275), ry: h * (m ? 0.24 : 0.195) }] };
+        r: [{ rx: w * 0.45, ry: h * 0.32 }, { rx: w * 0.275, ry: h * 0.195 }] };
     };
     var draw = function () {
       var g = geo();

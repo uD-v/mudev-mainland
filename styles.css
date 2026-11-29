@@ -311,6 +311,12 @@ h3{font-size:24px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
   .foot{flex-direction:column;align-items:flex-start}
   .foot__links{flex-direction:column;gap:8px}
 }
+@media (max-width:699px){
+  /* phones: orbit bleeds to the screen edges; height follows width (JS sizes the rings from width) */
+  .orbit{height:min(82vw,520px);margin-inline:-20px}
+  .orbit .planet{--p:clamp(88px,26vw,160px)}
+  .sat{--ic:54px}
+}
 @media (max-width:420px){
   .proof{gap:16px}
   .btn{padding:0 18px}
