@@ -3,170 +3,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>μDev — Сайти, веб-додатки та Telegram-боти для бізнесу</title>
-<meta name="description" content="μDev — студія, що розробляє сайти, веб-додатки та Telegram-боти: дизайн, розробка, запуск і підтримка в одній команді.">
-<meta property="og:title" content="μDev — Сайти, веб-додатки та Telegram-боти">
-<meta property="og:description" content="Від першого дзвінка до запуску: дизайн, розробка і підтримка в одній команді.">
+<title>μDev — Сайти, веб-додатки та Telegram-боти від $50</title>
+<meta name="description" content="μDev: команда з трьох людей. Робимо сайти, веб-додатки й Telegram-боти від $50. Ціна і строк відомі до першої розмови." data-en="μDev is a team of three. We build websites, web apps and Telegram bots from $50. You know the price and timeline before the first call.">
+<meta property="og:title" content="μDev — Сайти, веб-додатки та Telegram-боти від $50">
+<meta property="og:description" content="Команда з трьох людей. Ціна і строк відомі до першої розмови.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mudev.agency/">
+<meta property="og:image" content="https://mudev.agency/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PGTTP43W');</script>
 <!-- End Google Tag Manager -->
-<script>try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PGTTP43W" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
-<header class="header">
+<a class="skip" href="#main" data-en="Skip to content">Перейти до змісту</a>
+
+<header class="header band">
   <div class="wrap nav">
-    <button class="brand logo" id="theme" type="button" aria-label="Змінити тему" title="Змінити тему"><span class="mu">μ</span>Dev</button>
+    <a class="brand" href="#top" aria-label="μDev"><span class="mu">μ</span>Dev</a>
     <nav class="menu" id="menu" aria-label="Головне меню">
-      <a href="#services" data-en="Services">Послуги</a>
-      <a href="#portfolio" data-en="Portfolio">Портфоліо</a>
+      <a href="#works" data-en="Work">Роботи</a>
+      <a href="#prices" data-en="Prices">Ціни</a>
       <a href="#process" data-en="Process">Процес</a>
-      <a href="#about" data-en="Why us">Чому ми</a>
-      <a href="#contact" data-en="Contact">Контакти</a>
+      <a href="#team" data-en="Team">Команда</a>
+      <a href="#faq" data-en="FAQ">Питання</a>
     </nav>
     <div class="tools">
-      <button class="tool" id="lang" type="button" aria-label="Switch language">EN</button>
-      <a class="btn btn--sm navcta" href="#contact" data-en="Discuss a project">Обговорити проєкт</a>
-      <button class="tool burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu">☰</button>
+      <button class="tool tool--text" id="lang" type="button" aria-label="Switch to English">EN</button>
+      <button class="tool" id="theme" type="button" aria-label="Змінити тему" title="Змінити тему">
+        <svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn btn--sm navcta" href="https://t.me/mudev_agency" target="_blank" rel="noopener" data-en="Message us on Telegram">Написати в Telegram</a>
+      <button class="tool burger" id="burger" type="button" aria-label="Меню" aria-expanded="false" aria-controls="menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </div>
 </header>
-<main id="top">
-<section class="hero">
-  <div class="wrap g">
-    <h1 data-en="<span class='hl'>We build</span> websites, web apps and Telegram bots for business"><span class="hl">Робимо</span> сайти, веб-додатки та Telegram-боти для бізнесу</h1>
-    <svg class="scene" viewBox="0 0 560 440" role="img" aria-label="Ілюстрація: сайт у браузері та Telegram-бот у телефоні" data-label-en="Illustration: a website in a browser and a Telegram bot on a phone">
-      <rect width="560" height="440" rx="28" class="p" fill="#E7E6DF"/>
-      <rect y="330" width="560" height="110" class="fl" fill="#D9D8D0"/><path d="M0 330h560" class="ln" stroke="#111111" stroke-width="2"/>
-      <rect x="36" y="52" width="338" height="258" rx="12" class="b" fill="#FBFAF6"/>
-      <path d="M36 88h338" class="ln" stroke="#111111" stroke-width="2"/><circle cx="56" cy="70" r="5" class="i" fill="#111111"/><circle cx="73" cy="70" r="5" class="l" fill="#D9D8D0"/><circle cx="90" cy="70" r="5" class="l" fill="#D9D8D0"/>
-      <rect x="60" y="116" width="170" height="18" rx="4" class="i" fill="#111111"/><rect x="60" y="142" width="122" height="18" rx="4" class="i" fill="#111111"/>
-      <rect x="60" y="174" width="210" height="8" rx="4" class="l" fill="#D9D8D0"/><rect x="60" y="190" width="180" height="8" rx="4" class="l" fill="#D9D8D0"/>
-      <rect x="60" y="214" width="104" height="32" rx="8" class="i" fill="#111111"/><rect x="60" y="262" width="92" height="32" rx="6" class="l" fill="#D9D8D0"/><rect x="160" y="262" width="92" height="32" rx="6" class="l" fill="#D9D8D0"/><rect x="260" y="262" width="92" height="32" rx="6" class="l" fill="#D9D8D0"/>
-      <rect x="276" y="110" width="76" height="116" rx="8" class="gr" fill="#9B9B93"/>
-      <rect x="64" y="318" width="250" height="12" rx="6" class="i" fill="#111111"/><rect x="82" y="330" width="10" height="46" class="i" fill="#111111"/><rect x="286" y="330" width="10" height="46" class="i" fill="#111111"/>
-      <g transform="translate(366 84)"><rect width="160" height="288" rx="26" class="i" fill="#111111"/><rect x="8" y="8" width="144" height="272" rx="19" class="b" fill="#FBFAF6"/>
-        <rect x="8" y="8" width="144" height="42" rx="19" class="l" fill="#D9D8D0"/><circle cx="32" cy="29" r="9" class="i" fill="#111111"/><rect x="48" y="24" width="56" height="9" rx="4" class="i" fill="#111111"/>
-        <rect x="20" y="66" width="104" height="38" rx="12" class="l" fill="#D9D8D0"/><text x="30" y="90" class="t" fill="#111111"></text>
-        <rect x="42" y="116" width="98" height="38" rx="12" class="i" fill="#111111"/><text x="54" y="140" class="t tw" fill="#FBFAF6"></text>
-        <rect x="20" y="168" width="124" height="52" rx="12" class="l" fill="#D9D8D0"/><text x="30" y="190" class="t" fill="#111111"></text><text x="30" y="207" class="t" fill="#111111"></text></g>
-      <circle cx="420" cy="52" r="15" class="b ln2" fill="#FBFAF6" stroke="#111111" stroke-width="1.5"/><text x="414" y="58" class="t" fill="#111111"></text><circle cx="500" cy="396" r="10" class="b ln2" fill="#FBFAF6" stroke="#111111" stroke-width="1.5"/><circle cx="34" cy="394" r="7" class="b ln2" fill="#FBFAF6" stroke="#111111" stroke-width="1.5"/>
-    </svg>
+
+<main id="main">
+<section class="hero band" id="top">
+  <svg class="mu-bg" viewBox="0 -880 760 1150" aria-hidden="true" focusable="false"><text x="0" y="0">μ</text></svg>
+  <div class="wrap hero__grid">
     <div class="intro">
-      <p class="lead" data-en="Design, development and support in one team — from the first call to launch.">Дизайн, розробка і підтримка в одній команді — від першого дзвінка до запуску.</p>
-      <div class="actions">
-        <a class="btn" href="#contact" data-en="Discuss a project">Обговорити проєкт</a>
-        <a class="btn btn--ghost" href="#portfolio" data-en="See our work">Наші роботи</a>
+      <h1 data-en="Websites, <span class=&quot;nw&quot;>web apps</span><br>and Telegram bots.<br>From $50.">Сайти, <span class="nw">веб-додатки</span><br>і Telegram-боти.<br>Від $50.</h1>
+      <p class="lead" data-en="There are three of us: backend, frontend and a project manager. You talk directly to the people doing the work, and you know the price before the first call.">Нас троє: бекенд, фронтенд і менеджер проєкту. Ви пишете напряму тим, хто робить, і знаєте ціну ще до першої розмови.</p>
+      <div class="proof">
+        <a class="btn btn--ghost" href="#works" data-en="See our work">Дивитись роботи</a>
+        <span data-en="15+ projects in two years">15+ проєктів за два роки</span>
       </div>
-      <ul class="facts">
-        <li data-en="MVP in 2–4 weeks">MVP за 2–4 тижні</li>
-        <li data-en="You approve every screen before development">Кожен екран погоджуєте до розробки</li>
-        <li data-en="Support after launch">Підтримка після запуску</li>
-      </ul>
     </div>
+
+    <form class="calc light" id="calc" aria-labelledby="calc-title">
+      <h2 class="sr" id="calc-title" data-en="Price calculator">Калькулятор вартості</h2>
+      <fieldset>
+        <legend data-en="What do you need?">Що потрібно зробити?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="type" value="bot" checked><span data-en="Telegram bot">Telegram-бот</span></label>
+          <label class="chip"><input type="radio" name="type" value="landing"><span data-en="Landing page">Лендинг</span></label>
+          <label class="chip"><input type="radio" name="type" value="app"><span data-en="Website or web app">Сайт або веб-додаток</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend data-en="When do you need it?">Коли потрібно?</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="speed" value="std" checked><span data-en="In a week">За тиждень</span></label>
+          <label class="chip"><input type="radio" name="speed" value="fast"><span data-en="In 3 days">За 3 дні</span></label>
+        </div>
+      </fieldset>
+      <div class="result" aria-live="polite">
+        <p class="result__row"><span class="price" id="price"><small id="price-from">від</small> <b id="price-val">$50</b></span><span class="days" id="days">≈ 7 днів</span></p>
+        <p class="result__note" id="note">Простий бот: меню, сценарії і сповіщення вам у чат. Точну суму назвемо після короткої розмови.</p>
+      </div>
+      <a class="btn btn--full" id="calc-cta" href="https://t.me/mudev_agency" target="_blank" rel="noopener" data-en="Discuss on Telegram">Обговорити в Telegram</a>
+      <div class="reply">
+        <span class="faces" aria-hidden="true">
+          <img src="assets/team/liubomyr.webp" alt="" width="40" height="40">
+          <img src="assets/team/nazar.webp" alt="" width="40" height="40">
+          <img src="assets/team/andrii.webp" alt="" width="40" height="40">
+        </span>
+        <span data-en="You write straight to the team. Liubomyr replies first.">Пишете напряму команді. Першим відповість Любомир.</span>
+      </div>
+    </form>
   </div>
+</section>
+
+<section class="sec" id="works">
   <div class="wrap">
-    <dl class="stats">
-      <div><dt>15+</dt><dd data-en="projects">проєктів</dd></div>
-      <div><dt>10+</dt><dd data-en="clients">клієнтів</dd></div>
-      <div><dt>2</dt><dd data-en="years of experience">роки досвіду</dd></div>
-    </dl>
-  </div>
-</section>
-<section class="sec " id="services">
-  <div class="wrap g">
-    <aside class="side"><span class="n">01</span><span data-en="Services">Послуги</span></aside>
-    <div class="main">
-      <h2 data-en="What we make">Що ми робимо</h2>
-      <ul class="rows">
-<li class="row"><span class="n">01</span><h3 data-en="Web applications">Веб-додатки</h3><p data-en="CRMs, SaaS products and admin panels with a clear interface and a backend that scales as the business grows.">CRM, SaaS і панелі адміністратора: зрозумілий інтерфейс та бекенд, що росте разом із бізнесом.</p><ul class="tags"><li>React / Next.js</li><li>Node.js</li><li>Python</li><li>PostgreSQL</li></ul></li>
-<li class="row"><span class="n">02</span><h3 data-en="Landing pages">Лендинги</h3><p data-en="Pages built around one action — a lead, a sign-up or a purchase. We design the interface, texts and layout, and set up SEO.">Сторінки під одну дію: заявку, реєстрацію чи покупку. Проєктуємо інтерфейс, тексти та верстку, налаштовуємо SEO.</p><ul class="tags"><li data-en="UI/UX design">UI/UX дизайн</li><li data-en="Responsive">Адаптив</li><li>SEO</li><li data-en="Animations">Анімації</li></ul></li>
-<li class="row"><span class="n">03</span><h3 data-en="Telegram bots">Telegram-боти</h3><p data-en="Bots that take orders and payments, support customers and automate routine work, connected to your systems.">Боти, що приймають замовлення й платежі, підтримують клієнтів та автоматизують рутину. Підключаємо до ваших систем.</p><ul class="tags"><li>Python</li><li>Aiogram</li><li data-en="Payments">Платежі</li><li>API</li></ul></li>
-      </ul>
+    <div class="head">
+      <h2 data-en="Work">Роботи</h2>
+      <p class="lead" data-en="Four projects we have launched for clients.">Чотири проєкти, які ми запустили для клієнтів.</p>
+    </div>
+
+    <article class="feature">
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="app-top"><div><small>Вітаю в ком’юніті</small><b>користувач 👋</b></div><span class="app-tg"><svg width="12" height="12" viewBox="0 0 16 14"><path d="M.5 6.3 15.5.5l-2.8 13-4.6-3.5-2.5 2.3.4-4 6.2-5.7-7.9 5z" fill="currentColor"/></svg></span></div>
+          <div class="course"><span class="badge">◷ 1 година</span><small>Пройдено: 0/3</small><p>Hello Trading <i>→</i></p></div>
+          <div class="course"><span class="badge">◷ 2 години</span><small>Пройдено: 0/1</small><p>Technical &amp; Fund Analysis <i>→</i></p></div>
+          <nav class="tabs">
+            <span><svg viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.4c2.1.7 3.5 2.8 3.5 5.6"/></svg>Ком’юніті</span>
+            <span><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/></svg>Методички</span>
+            <span class="on"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Головна</span>
+            <span><svg viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 8V4.5M9.5 13v1.5m5-1.5v1.5M2.5 12.5v3m19-3v3"/></svg>AI Бот</span>
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2-2.4 3.5M12 17h.01"/></svg>Підтримка</span>
+          </nav>
+        </div>
+      </div>
+      <div class="feature__about">
+        <p class="kicker" data-en="Telegram Mini App + bot">Telegram Mini App + бот</p>
+        <h3>SproTrade</h3>
+        <p class="lead" data-en="A trading education platform inside Telegram. Students take courses module by module, ask an AI assistant and receive signals, and payment unlocks the private community automatically.">Навчальна платформа з трейдингу всередині Telegram. Учні проходять курси модуль за модулем, ставлять питання AI-помічнику й отримують сигнали, а оплата відкриває доступ до закритої спільноти автоматично.</p>
+        <ul class="done">
+          <li data-en="Courses with step-by-step module access">Курси з покроковим доступом до модулів</li>
+          <li data-en="An AI assistant that answers students">AI-помічник, який відповідає учням</li>
+          <li data-en="Real-time signals from TradingView">Сигнали з TradingView у реальному часі</li>
+          <li data-en="Automatic payments and access to the private chat">Автоматичні оплати й доступ до закритого чату</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>Django</li><li>React</li><li>Telegram Bot API</li></ul>
+        <a class="btn btn--ghost btn--sm" href="https://sprotrade.mudev.agency" target="_blank" rel="noopener" data-en="Open SproTrade">Відкрити SproTrade</a>
+      </div>
+    </article>
+
+    <div class="cases">
+      <article class="case">
+        <div class="chat light" aria-hidden="true">
+          <div class="chat__head"><span class="chat__ava"></span><p>PlanetCash Shop<small>бот</small></p></div>
+          <div class="chat__body">
+            <p class="msg">🛒 Замовлення #1042<br>Ключ Steam, 1 шт.<br>Сума: 18 USDT<br><br>Кошти заморожені до підтвердження отримання.</p>
+            <p class="key">✅ Товар отримано</p>
+            <p class="key">⚠️ Відкрити спір</p>
+          </div>
+        </div>
+        <p class="kicker" data-en="Telegram bot">Telegram-бот</p>
+        <h3>PlanetCash Shop</h3>
+        <p data-en="A P2P marketplace for digital goods. The buyer’s money is held until they confirm delivery.">P2P-маркетплейс цифрових товарів. Гроші покупця тримаються в холді, поки він не підтвердить отримання.</p>
+        <ul class="tags"><li>Python</li><li>Aiogram</li><li>Crypto Bot</li><li>PostgreSQL</li></ul>
+      </article>
+      <article class="case">
+        <div class="chat light" aria-hidden="true">
+          <div class="chat__head"><span class="chat__ava"></span><p>SOCAROVSKIY 1%<small>бот</small></p></div>
+          <div class="chat__body">
+            <p class="msg msg--out">BTC/USDT, 4H</p>
+            <svg class="chart" viewBox="0 0 220 96"><rect width="220" height="96" rx="12"/><path d="M12 80H208" class="ax"/><path d="M12 74 34 66l18 4 20-18 20 6 20-18 20 6 20-16 20 6 20-16 16 4" class="ln"/></svg>
+            <p class="msg">📈 Сигнал: LONG<br>Вхід: 64 200<br>Стоп: 63 100</p>
+          </div>
+        </div>
+        <p class="kicker" data-en="Telegram bot">Telegram-бот</p>
+        <h3>SOCAROVSKIY 1%</h3>
+        <p data-en="Instant technical analysis. The bot takes TradingView data for a pair and timeframe and sends a signal with a chart.">Миттєвий теханаліз. Бот бере дані TradingView для пари й таймфрейму і надсилає сигнал разом із графіком.</p>
+        <ul class="tags"><li>TradingView</li><li>Python</li><li>Aiogram</li><li>PostgreSQL</li></ul>
+      </article>
+      <article class="case">
+        <div class="chat light" aria-hidden="true">
+          <div class="chat__head"><span class="chat__ava"></span><p>Smart Messenger Automator<small>бот</small></p></div>
+          <div class="chat__body">
+            <p class="msg msg--out">/send</p>
+            <p class="msg">Куди надсилаємо?</p>
+            <p class="key">Клієнти, 12 чатів</p>
+            <p class="key">Партнери, 5 чатів</p>
+            <p class="msg">✅ Готово: 17 чатів, 3 повідомлення, 1 голосове.</p>
+          </div>
+        </div>
+        <p class="kicker" data-en="Telegram bot">Telegram-бот</p>
+        <h3>Smart Messenger Automator</h3>
+        <p data-en="Sends text, media, video notes and voice messages to chosen group chats on the user’s behalf.">Розсилки тексту, медіа, кружечків і голосових у вибрані групи чатів від імені користувача.</p>
+        <ul class="tags"><li>Python</li><li>Aiogram</li><li>Telethon</li><li>PostgreSQL</li></ul>
+      </article>
     </div>
   </div>
 </section>
-<section class="sec alt" id="portfolio">
-  <div class="wrap g">
-    <aside class="side"><span class="n">02</span><span data-en="Portfolio">Портфоліо</span></aside>
-    <div class="main">
-      <h2 data-en="Projects we've shipped">Проєкти, які ми запустили</h2>
-      <div class="cases">
-        <p class="thead" aria-hidden="true"><span data-en="Project">Проєкт</span><span data-en="What it does">Що робить</span><span data-en="Stack">Стек</span></p>
-        <article class="case"><h3>SproTrade</h3><p class="cat" data-en="Web app · Telegram">Веб-додаток · Telegram</p><p data-en="An educational ecosystem in Telegram: modular courses with step-by-step access and an AI assistant for students. Integrates TradingView analytics for real-time signals, and automates payments and access to the closed community.">Освітня екосистема в Telegram: модульне навчання з покроковим доступом та AI-помічник для учнів. Інтеграція з аналітикою TradingView для сигналів у реальному часі, автоматичний прийом платежів і керування доступом до закритої спільноти.</p><ul class="tags"><li>Python</li><li>Django</li><li>React</li><li>Telegram Bot</li></ul><a class="link" href="https://sprotrade.mudev.agency" rel="noopener" data-en="Open project →">Переглянути проєкт →</a></article>
-        <article class="case"><h3>PlanetCash Shop</h3><p class="cat" data-en="Telegram bot">Telegram-бот</p><p data-en="A P2P platform in Telegram for trading digital goods, with seller and buyer roles. Funds are held until delivery is confirmed; payment goes through Crypto Bot. Includes user accounts, feedback-based ratings and controlled withdrawals through an admin panel.">P2P-платформа в Telegram для торгівлі цифровими товарами з ролями продавця й покупця. Кошти холдуються до підтвердження отримання, оплата через Crypto Bot. Є кабінети користувачів, рейтинг на основі відгуків і виведення коштів через адмін-панель.</p><ul class="tags"><li>Python</li><li>Aiogram</li><li>Crypto Bot</li><li>PostgreSQL</li></ul></article>
-        <article class="case"><h3>SOCAROVSKIY 1%</h3><p class="cat" data-en="Telegram bot">Telegram-бот</p><p data-en="A tool for instant technical analysis. The bot reads TradingView data for the chosen pair and timeframe in real time, generates a trading signal and sends a current chart straight to the chat.">Інструмент миттєвого теханалізу. Бот у реальному часі бере дані з TradingView за обраною парою та таймфреймом, формує торговий сигнал і надсилає актуальний графік у чат.</p><ul class="tags"><li>TradingView</li><li>Python</li><li>Aiogram</li><li>PostgreSQL</li></ul></article>
-        <article class="case"><h3>Smart Messenger Automator</h3><p class="cat" data-en="Telegram bot">Telegram-бот</p><p data-en="A personal assistant for mass messaging in Telegram. It sends text, media, video notes and voice messages to chosen group chats, keeping the personal touch and saving the user's time.">Персональний асистент для масових розсилок у Telegram. Надсилає текст, медіа, відеоповідомлення та голосові у вибрані групи чатів, зберігаючи персональний підхід і заощаджуючи час.</p><ul class="tags"><li>Python</li><li>Aiogram</li><li>Telethon</li><li>PostgreSQL</li></ul></article>
+
+<section class="sec sec--tight" id="prices">
+  <div class="wrap">
+    <div class="head head--row">
+      <h2 data-en="Prices">Ціни</h2>
+      <p data-en="Urgent work costs about 40% more: the same bot in 3 days instead of a week.">Термінове виконання коштує приблизно на 40% більше: той самий бот за 3 дні замість тижня.</p>
+    </div>
+    <div class="ptable" role="table" aria-label="Ціни">
+      <div class="prow prow--head" role="row">
+        <span role="columnheader" data-en="What we build">Що робимо</span>
+        <span role="columnheader" data-en="Usually included">Що зазвичай входить</span>
+        <span role="columnheader" data-en="Standard">Стандартно</span>
+        <span role="columnheader" data-en="Urgent">Терміново</span>
+      </div>
+      <div class="prow" role="row">
+        <h3 role="cell" data-en="Simple Telegram bot">Простий Telegram-бот</h3>
+        <p role="cell" data-en="Menus and flows, lead collection, notifications to your chat.">Меню й сценарії, збір заявок, сповіщення вам у чат.</p>
+        <p role="cell" class="pcell"><small data-en="Standard">Стандартно</small><b data-en="from $50">від $50</b><span data-en="≈ 7 days">≈ 7 днів</span></p>
+        <p role="cell" class="pcell"><small data-en="Urgent">Терміново</small><b data-en="from $70">від $70</b><span data-en="≈ 3 days">≈ 3 дні</span></p>
+      </div>
+      <div class="prow" role="row">
+        <h3 role="cell" data-en="Landing page">Лендинг</h3>
+        <p role="cell" data-en="Design, mobile layout, lead form, basic SEO.">Дизайн, адаптив під телефони, форма заявки, базове SEO.</p>
+        <p role="cell" class="pcell"><small data-en="Standard">Стандартно</small><b>$70–100</b><span data-en="≈ 7 days">≈ 7 днів</span></p>
+        <p role="cell" class="pcell"><small data-en="Urgent">Терміново</small><b>$100–140</b><span data-en="≈ 3 days">≈ 3 дні</span></p>
+      </div>
+      <div class="prow" role="row">
+        <h3 role="cell" data-en="Website or web app">Сайт або веб-додаток</h3>
+        <p role="cell" data-en="Several pages, payments, user accounts, admin panel.">Кілька сторінок, оплати, особистий кабінет, адмінка.</p>
+        <p role="cell" class="pcell"><small data-en="Standard">Стандартно</small><b data-en="from $200">від $200</b><span data-en="from 2 weeks">від 2 тижнів</span></p>
+        <p role="cell" class="pcell"><small data-en="Urgent">Терміново</small><b data-en="from $280">від $280</b><span data-en="by agreement">за домовленістю</span></p>
       </div>
     </div>
-  </div>
-</section>
-<section class="sec " id="process">
-  <div class="wrap g">
-    <aside class="side"><span class="n">03</span><span data-en="Process">Процес</span></aside>
-    <div class="main">
-      <h2 data-en="How a project goes">Як проходить проєкт</h2>
-      <ol class="steps">
-        <li><span class="n">01</span><h3 data-en="Discovery">Знайомство</h3><p data-en="We learn about your business and goals, agree on the scope and write the technical brief.">З’ясовуємо задачі бізнесу, узгоджуємо обсяг робіт і складаємо технічне завдання.</p></li>
-        <li><span class="n">02</span><h3 data-en="Design">Дизайн</h3><p data-en="Prototypes and mockups. You approve every screen before development starts.">Прототипи та макети. Кожен екран ви погоджуєте до початку розробки.</p></li>
-        <li><span class="n">03</span><h3 data-en="Development">Розробка</h3><p data-en="Clean, scalable code with regular progress demos.">Чистий код, що масштабується, і регулярні демонстрації прогресу.</p></li>
-        <li><span class="n">04</span><h3 data-en="Launch">Запуск</h3><p data-en="Testing, optimisation and deployment, then support and further development.">Тестування, оптимізація й деплой. Після запуску підтримуємо та розвиваємо продукт.</p></li>
-      </ol>
+    <div class="help">
+      <img src="assets/team/liubomyr.webp" alt="" width="56" height="56" loading="lazy">
+      <p><small data-en="Liubomyr, project manager">Любомир, менеджер проєкту</small><span data-en="Not sure which of these you need? Describe the task and I’ll suggest the simplest option.">Не знаєте, що з цього вам потрібно? Опишіть задачу, і я пораджу найпростіший варіант.</span></p>
+      <a class="btn btn--sm" href="https://t.me/mudev_agency" target="_blank" rel="noopener" data-en="Describe the task">Описати задачу</a>
     </div>
   </div>
 </section>
-<section class="sec alt" id="about">
-  <div class="wrap g">
-    <aside class="side"><span class="n">04</span><span data-en="Why us">Чому ми</span></aside>
-    <div class="main">
-      <h2 data-en="Why work with μDev">Чому працюють із μDev</h2>
-      <dl class="why">
-        <div><dt data-en="Speed">Швидкість</dt><dd data-en="We keep deadlines: an MVP in 2–4 weeks, larger projects on an agreed schedule.">Дотримуємося дедлайнів: MVP за 2–4 тижні, складні проєкти за узгодженим графіком.</dd></div>
-        <div><dt data-en="Quality">Якість</dt><dd data-en="Clean code, modern technologies and attention to detail.">Чистий код, сучасні технології та увага до деталей.</dd></div>
-        <div><dt data-en="Communication">Комунікація</dt><dd data-en="A transparent process and regular reports, so there are no surprises.">Прозорий процес і регулярні звіти, без сюрпризів.</dd></div>
-        <div><dt data-en="Support">Підтримка</dt><dd data-en="We stay after launch: technical support, updates and scaling.">Залишаємося після запуску: технічна підтримка, оновлення та масштабування.</dd></div>
-      </dl>
+
+<section class="sec band" id="process">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-en="How we work">Як ми працюємо</h2>
+      <p class="lead" data-en="You always know what stage the project is at and what comes next.">Ви завжди знаєте, на якому етапі проєкт і що буде далі.</p>
+    </div>
+    <ol class="steps">
+      <li><p class="steps__top"><b>1</b><span data-en="Day one">Перший день</span></p><h3 data-en="Call">Розмова</h3><p data-en="We discuss the task on Telegram and name the price and timeline.">Обговорюємо задачу в Telegram, називаємо ціну й строк.</p></li>
+      <li><p class="steps__top"><b>2</b><span data-en="Before coding">До розробки</span></p><h3 data-en="Mockup">Макет</h3><p data-en="We show the screens. You approve each one before we write code.">Показуємо екрани. Ви погоджуєте кожен, перш ніж ми пишемо код.</p></li>
+      <li><p class="steps__top"><b>3</b><span data-en="Main stage">Основний етап</span></p><h3 data-en="Development">Розробка</h3><p data-en="We regularly show work-in-progress versions so you can see the progress.">Регулярно показуємо проміжні версії, щоб ви бачили прогрес.</p></li>
+      <li><p class="steps__top"><b>4</b><span data-en="After delivery">Після здачі</span></p><h3 data-en="Launch">Запуск</h3><p data-en="We deploy to your domain or server and stay in touch.">Розгортаємо на вашому домені чи сервері й лишаємось на зв’язку.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-en="Team">Команда</h2>
+      <p class="lead" data-en="Three people, each responsible for their part of the project.">Троє людей, кожен відповідає за свою частину проєкту.</p>
+    </div>
+    <ul class="team">
+      <li><img src="assets/team/andrii.webp" alt="" width="96" height="96" loading="lazy"><h3 data-en="Andrii">Андрій</h3><p class="role" data-en="Backend">Бекенд</p><p data-en="Servers, databases, payments and API integrations.">Сервери, бази даних, оплати та інтеграції з API.</p></li>
+      <li><img src="assets/team/nazar.webp" alt="" width="96" height="96" loading="lazy"><h3 data-en="Nazar">Назар</h3><p class="role" data-en="Frontend">Фронтенд</p><p data-en="Interfaces for websites, web apps and Telegram Mini Apps.">Інтерфейси сайтів, веб-додатків і Telegram Mini Apps.</p></li>
+      <li><img src="assets/team/liubomyr.webp" alt="" width="96" height="96" loading="lazy"><h3 data-en="Liubomyr">Любомир</h3><p class="role" data-en="Project manager">Менеджер проєкту</p><p data-en="Runs the project from the first message to launch: deadlines, communication, priorities.">Веде проєкт від першого повідомлення до запуску: строки, зв’язок, пріоритети.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec sec--top0" id="faq">
+  <div class="wrap faq">
+    <div class="head">
+      <h2 data-en="Questions">Питання</h2>
+      <p data-en="Didn’t find an answer? Message us on Telegram.">Не знайшли відповіді? Напишіть у Telegram.</p>
+    </div>
+    <div class="qa">
+      <details open><summary data-en="What does the final price depend on?">Від чого залежить фінальна ціна?</summary><p data-en="On the number of screens, integrations and the deadline. Prices in the table are starting points; we’ll name the exact amount after we discuss the task.">Від кількості екранів, інтеграцій і строку. Ціни в таблиці стартові, точну суму назвемо після розмови про задачу.</p></details>
+      <details><summary data-en="Who owns the code after delivery?">Кому належить код після здачі?</summary><p data-en="You do. We hand over the repository and all access.">Вам. Передаємо репозиторій і всі доступи.</p></details>
+      <details><summary data-en="Do you support the project after launch?">Ви підтримуєте проєкт після запуску?</summary><p data-en="Yes. We fix bugs and add new features.">Так. Виправляємо помилки й додаємо нові функції.</p></details>
+      <details><summary data-en="Can I order just part of the work?">Можна замовити лише частину роботи?</summary><p data-en="Yes: design, a bot, frontend or backend separately.">Так: окремо дизайн, бота, фронтенд чи бекенд.</p></details>
     </div>
   </div>
 </section>
-<section class="sec alt" id="contact">
-  <div class="wrap g">
-    <aside class="side"><span class="n">05</span><span data-en="Contact">Контакти</span></aside>
-    <div class="main contact">
-      <div>
-        <h2 data-en="Tell us about your project">Розкажіть про свій проєкт</h2>
-        <p class="lead" data-en="Write to us — we'll discuss the details and suggest the best solution for your business.">Напишіть нам — обговоримо деталі та запропонуємо найкраще рішення для вашого бізнесу.</p>
-        <p class="chan"><a href="https://t.me/mudev_agency" target="_blank" rel="noopener">Telegram: @mudev_agency</a><a href="mailto:support@mudev.agency">support@mudev.agency</a></p>
+
+<section class="sec band contact-sec" id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="contact__text">
+        <h2 data-en="Tell us what you need built">Розкажіть, що потрібно зробити</h2>
+        <p class="lead" data-en="We’ll reply on Telegram or by email. If you prefer, leave a request in the form.">Відповімо в Telegram або на пошту. Якщо зручніше, залиште заявку у формі.</p>
+        <div class="says">
+          <img src="assets/team/liubomyr.webp" alt="" width="64" height="64" loading="lazy">
+          <p><b data-en="Write to me, I’m here 👋">Пишіть, я на зв’язку 👋</b><small data-en="Liubomyr, project manager">Любомир, менеджер проєкту</small></p>
+        </div>
+        <p class="chan">
+          <a href="https://t.me/mudev_agency" target="_blank" rel="noopener"><span class="tg"><svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><path d="M.5 6.3 15.5.5l-2.8 13-4.6-3.5-2.5 2.3.4-4 6.2-5.7-7.9 5z" fill="currentColor"/></svg></span>@mudev_agency</a>
+          <a href="mailto:support@mudev.agency"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="7" y="9" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="m8 10.5 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>support@mudev.agency</a>
+        </p>
       </div>
       <form id="form" class="form" novalidate>
-        <label><span data-en="Your name">Ваше ім’я</span><input id="name" name="name" autocomplete="name" required></label>
-        <label><span data-en="Telegram username">Telegram</span><input id="telegram" name="telegram" type="text" autocomplete="username" placeholder="@username" required></label>
-        <label><span data-en="Service">Послуга</span>
+        <label><span data-en="Name">Ім’я</span><input id="name" name="name" autocomplete="name" placeholder="Як до вас звертатися" data-en-ph="What should we call you" required></label>
+        <label><span>Telegram</span><input id="telegram" name="telegram" autocomplete="username" placeholder="@username" required></label>
+        <label><span data-en="What you need">Що потрібно</span>
           <select id="service" name="service" required>
-            <option value="" disabled selected data-en="Choose a service">Оберіть послугу</option>
-            <option value="webapp" data-en="Web application">Веб-додаток</option>
-            <option value="landing" data-en="Landing page">Лендинг</option>
+            <option value="" disabled selected data-en="Choose">Оберіть</option>
             <option value="bot" data-en="Telegram bot">Telegram-бот</option>
+            <option value="landing" data-en="Landing page">Лендинг</option>
+            <option value="webapp" data-en="Website or web app">Сайт або веб-додаток</option>
             <option value="other" data-en="Other">Інше</option>
           </select></label>
-        <label><span data-en="About the project">Про проєкт</span><textarea id="message" name="message" rows="3"></textarea></label>
+        <label><span data-en="About the project">Про проєкт</span><textarea id="message" name="message" rows="4" placeholder="Коротко опишіть задачу" data-en-ph="Briefly describe the task"></textarea></label>
         <button class="btn btn--full" type="submit" id="send" data-en="Send request">Надіслати запит</button>
         <p class="status" id="status" role="status" aria-live="polite"></p>
+        <p class="fnote" data-en="By sending the request you agree to the <a href=&quot;/privacy&quot;>privacy policy</a>.">Надсилаючи запит, ви погоджуєтесь із <a href="/privacy">політикою конфіденційності</a>.</p>
       </form>
     </div>
   </div>
 </section>
 </main>
-<footer class="footer">
-  <div class="wrap foot"><span data-en="Digital solutions for ambitious businesses">Цифрові рішення для амбітних бізнесів</span><span><a href="/privacy" data-en="Privacy policy">Політика конфіденційності</a> · © 2026 μDev</span></div>
+
+<footer class="footer band">
+  <div class="wrap foot">
+    <p><span class="brand brand--sm"><span class="mu">μ</span>Dev</span> © 2026</p>
+    <p class="foot__links"><a href="/privacy" data-en="Privacy policy">Політика конфіденційності</a><a href="https://t.me/mudev_agency" target="_blank" rel="noopener">Telegram</a><a href="mailto:support@mudev.agency">support@mudev.agency</a></p>
+  </div>
 </footer>
 <script src="script.js"></script>
 </body>
