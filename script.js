@@ -117,23 +117,22 @@
     s1: '1%',
     sm: '<svg viewBox="0 0 24 24" fill="#FFFFFF"><path d="M2.5 11.3 21.5 3.5l-3.5 17-5.8-4.4-3.2 3 .5-5.1 7.9-7.2-10 6.3z"/></svg>'
   };
-  // Launch dates are placeholders until the real ones are known.
   var ORBIT = [
     { id: 'pc', ring: 0, a: 62, glow: 'rgba(255,170,50,.55)', tags: ['Python', 'Aiogram', 'Crypto Bot'],
-      uk: { name: 'PlanetCash Shop', type: 'Telegram-бот', date: 'лютий 2026', d: 'Маркетплейс цифрових товарів. Гроші покупця чекають у холді, поки він не підтвердить, що отримав товар.' },
-      en: { name: 'PlanetCash Shop', type: 'Telegram bot', date: 'February 2026', d: 'A marketplace for digital goods. The buyer’s money is held until they confirm they received the item.' } },
+      uk: { name: 'PlanetCash Shop', type: 'Telegram-бот', date: 'січень 2025', d: 'Маркетплейс цифрових товарів. Гроші покупця чекають у холді, поки він не підтвердить, що отримав товар.' },
+      en: { name: 'PlanetCash Shop', type: 'Telegram bot', date: 'January 2025', d: 'A marketplace for digital goods. The buyer’s money is held until they confirm they received the item.' } },
     { id: 'sp', ring: 0, a: 192, glow: 'rgba(59,227,122,.5)', tags: ['Python', 'Django', 'React'], link: 'https://sprotrade.mudev.agency',
-      uk: { name: 'SproTrade', type: 'Telegram Mini App + бот', date: 'березень 2026', d: 'Навчальна платформа з трейдингу всередині Telegram: курси модуль за модулем, AI-помічник і автоматичний доступ до закритої спільноти після оплати.' },
-      en: { name: 'SproTrade', type: 'Telegram Mini App + bot', date: 'March 2026', d: 'A trading education platform inside Telegram: step-by-step courses, an AI assistant and automatic access to the private community after payment.' } },
+      uk: { name: 'SproTrade', type: 'Telegram Mini App + бот', date: 'травень 2025', d: 'Навчальна платформа з трейдингу всередині Telegram: курси модуль за модулем, AI-помічник і автоматичний доступ до закритої спільноти після оплати.' },
+      en: { name: 'SproTrade', type: 'Telegram Mini App + bot', date: 'May 2025', d: 'A trading education platform inside Telegram: step-by-step courses, an AI assistant and automatic access to the private community after payment.' } },
     { id: 'next', ring: 0, a: 292, next: true,
       uk: { name: 'Ваш проєкт', type: 'Наступний запуск', date: 'наступний запуск', d: 'Наступний запуск може бути вашим. Напишіть, що потрібно зробити, і ми назвемо ціну й строк.' },
       en: { name: 'Your project', type: 'Next launch', date: 'next launch', d: 'The next launch could be yours. Tell us what you need and we’ll name the price and timeline.' } },
     { id: 's1', ring: 1, a: 100, glow: 'rgba(255,255,255,.45)', tags: ['TradingView', 'Python', 'Aiogram'],
-      uk: { name: 'SOCAROVSKIY 1%', type: 'Telegram-бот', date: 'січень 2026', d: 'Миттєвий теханаліз: бот бере дані TradingView для пари й таймфрейму і надсилає сигнал разом із графіком.' },
-      en: { name: 'SOCAROVSKIY 1%', type: 'Telegram bot', date: 'January 2026', d: 'Instant technical analysis: the bot takes TradingView data for a pair and timeframe and sends a signal with a chart.' } },
+      uk: { name: 'SOCAROVSKIY 1%', type: 'Telegram-бот', date: 'листопад 2025', d: 'Миттєвий теханаліз: бот бере дані TradingView для пари й таймфрейму і надсилає сигнал разом із графіком.' },
+      en: { name: 'SOCAROVSKIY 1%', type: 'Telegram bot', date: 'November 2025', d: 'Instant technical analysis: the bot takes TradingView data for a pair and timeframe and sends a signal with a chart.' } },
     { id: 'sm', ring: 1, a: 325, glow: 'rgba(139,124,246,.55)', tags: ['Python', 'Telethon', 'PostgreSQL'],
-      uk: { name: 'Smart Messenger Automator', type: 'Telegram-бот', date: 'листопад 2025', d: 'Розсилки тексту, медіа, кружечків і голосових у вибрані групи чатів від імені користувача.' },
-      en: { name: 'Smart Messenger Automator', type: 'Telegram bot', date: 'November 2025', d: 'Sends text, media, video notes and voice messages to chosen group chats on the user’s behalf.' } }
+      uk: { name: 'Smart Messenger Automator', type: 'Telegram-бот', date: 'березень 2025', d: 'Розсилки тексту, медіа, кружечків і голосових у вибрані групи чатів від імені користувача.' },
+      en: { name: 'Smart Messenger Automator', type: 'Telegram bot', date: 'March 2025', d: 'Sends text, media, video notes and voice messages to chosen group chats on the user’s behalf.' } }
   ];
   var OL = { uk: { launch: 'запуск', open: 'Відкрити', write: 'Написати в Telegram' },
              en: { launch: 'launched', open: 'Open', write: 'Message us on Telegram' } };
