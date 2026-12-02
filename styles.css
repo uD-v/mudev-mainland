@@ -206,7 +206,7 @@ h3{font-size:24px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
 .rcard__ini{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on);font-weight:600;font-size:16px}
 .rcard__who{flex:1;display:grid;line-height:1.35}
 .rcard__who b{font-size:16px;font-weight:600}
-.rcard__who small{font-size:13px;color:var(--slate)}
+.rcard__who small{font-size:13px;color:var(--slate);text-wrap:balance}
 .rcard__about{flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft)}
 .rcard{scroll-snap-align:start}
 /* marquee only for mouse users with motion allowed (JS doubles the list and adds .is-loop); otherwise a swipeable row */
