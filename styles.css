@@ -175,12 +175,15 @@ html:not(.js) .ocards{position:static;width:auto;display:grid;grid-template-colu
 @keyframes planetIn{to{opacity:1;transform:none}}
 
 /* prices */
-.ptable{background:var(--card);border-radius:24px;padding:16px 40px}
+.ptable{display:block;width:100%;border-collapse:collapse;background:var(--card);border-radius:24px;padding:16px 40px}
+.ptable thead,.ptable tbody{display:block}
+.ptable :where(th,td){padding:0;text-align:left;vertical-align:top;font-weight:inherit}
 .prow{display:grid;grid-template-columns:1.1fr 1.3fr 190px 190px;gap:32px;padding:28px 0;align-items:start}
-.prow+.prow{border-top:1px solid var(--line)}
+.prow+.prow,tbody .prow:first-child{border-top:1px solid var(--line)}
 .prow--head{padding:16px 0;font-size:14px;color:var(--slate)}
+.prow--head th{font-weight:400}
 .prow h3{font-size:22px}
-.prow>p:not(.pcell){color:var(--slate);font-size:16px}
+.pdesc{color:var(--slate);font-size:16px}
 .pcell{display:grid;gap:2px}
 .pcell small{display:none;font-size:13px;color:var(--slate)}
 .pcell b{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
@@ -327,10 +330,10 @@ html:not(.js) .ocards{position:static;width:auto;display:grid;grid-template-colu
   .ptable{background:none;padding:0;display:grid;gap:12px}
   .prow--head{display:none}
   .prow{grid-template-columns:1fr 1fr;gap:8px 12px;background:var(--card);border-radius:20px;padding:20px}
-  .prow+.prow{border-top:0}
-  .prow h3,.prow>p:not(.pcell){grid-column:1/-1}
+  .prow+.prow,tbody .prow:first-child{border-top:0}
+  .prow>th,.pdesc{grid-column:1/-1}
   .prow h3{font-size:20px}
-  .prow>p:not(.pcell){font-size:14px;margin-bottom:8px}
+  .pdesc{font-size:14px;margin-bottom:8px}
   .pcell{border-top:1px solid var(--line);padding-top:12px}
   .pcell small{display:block}
   .pcell b{font-size:22px}

@@ -76,7 +76,11 @@
 }
 </script>
 <meta name="theme-color" content="#0A0A0A">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -233,35 +237,40 @@
 <section class="sec sec--tight" id="prices">
   <div class="wrap">
     <div class="head head--row">
-      <h2 data-en="Prices">Ціни</h2>
+      <h2 data-en="Website and Telegram bot prices">Ціни на сайти й Telegram-боти</h2>
       <p data-en="Urgent work costs about 40% more: the same bot in 3 days instead of a week.">Термінове виконання коштує приблизно на 40% більше: той самий бот за 3 дні замість тижня.</p>
     </div>
-    <div class="ptable" role="table" aria-label="Ціни">
-      <div class="prow prow--head" role="row">
-        <span role="columnheader" data-en="What we build">Що робимо</span>
-        <span role="columnheader" data-en="Usually included">Що зазвичай входить</span>
-        <span role="columnheader" data-en="Standard">Стандартно</span>
-        <span role="columnheader" data-en="Urgent">Терміново</span>
-      </div>
-      <div class="prow" role="row">
-        <h3 role="cell" data-en="Simple Telegram bot">Простий Telegram-бот</h3>
-        <p role="cell" data-en="Buttons and ready replies, lead collection, a Telegram message to you about every new customer.">Кнопки й готові відповіді, прийом заявок, повідомлення вам у Telegram про кожного нового клієнта.</p>
-        <p role="cell" class="pcell"><small data-en="Standard">Стандартно</small><b data-en="from $35">від $35</b><span data-en="≈ 7 days">≈ 7 днів</span></p>
-        <p role="cell" class="pcell"><small data-en="Urgent">Терміново</small><b data-en="from $49">від $49</b><span data-en="≈ 3 days">≈ 3 дні</span></p>
-      </div>
-      <div class="prow" role="row">
-        <h3 role="cell" data-en="Landing page">Лендинг</h3>
-        <p role="cell" data-en="Design, a good look on phones, a lead form, setup so the site can be found on Google.">Дизайн, зручний вигляд на телефоні, форма заявки, налаштування, щоб сайт знаходили в Google.</p>
-        <p role="cell" class="pcell"><small data-en="Standard">Стандартно</small><b>$49–70</b><span data-en="≈ 7 days">≈ 7 днів</span></p>
-        <p role="cell" class="pcell"><small data-en="Urgent">Терміново</small><b>$70–98</b><span data-en="≈ 3 days">≈ 3 дні</span></p>
-      </div>
-      <div class="prow" role="row">
-        <h3 role="cell" data-en="Website or web app">Сайт або веб-додаток</h3>
-        <p role="cell" data-en="Several pages, online payments, a customer account area, a panel where you manage orders.">Кілька сторінок, онлайн-оплата, кабінет для клієнтів, панель, де ви керуєте замовленнями.</p>
-        <p role="cell" class="pcell"><small data-en="Standard">Стандартно</small><b data-en="from $140">від $140</b><span data-en="from 2 weeks">від 2 тижнів</span></p>
-        <p role="cell" class="pcell"><small data-en="Urgent">Терміново</small><b data-en="from $196">від $196</b><span data-en="by agreement">за домовленістю</span></p>
-      </div>
-    </div>
+    <table class="ptable">
+      <caption class="sr" data-en="Prices and timelines">Ціни й строки</caption>
+      <thead>
+      <tr class="prow prow--head">
+        <th scope="col" data-en="What we build">Що робимо</th>
+        <th scope="col" data-en="Usually included">Що зазвичай входить</th>
+        <th scope="col" data-en="Standard">Стандартно</th>
+        <th scope="col" data-en="Urgent">Терміново</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="prow">
+        <th scope="row"><h3 data-en="Simple Telegram bot">Простий Telegram-бот</h3></th>
+        <td class="pdesc" data-en="Buttons and ready replies, lead collection, a Telegram message to you about every new customer.">Кнопки й готові відповіді, прийом заявок, повідомлення вам у Telegram про кожного нового клієнта.</td>
+        <td class="pcell"><small data-en="Standard">Стандартно</small><b data-en="from $35">від $35</b><span data-en="≈ 7 days">≈ 7 днів</span></td>
+        <td class="pcell"><small data-en="Urgent">Терміново</small><b data-en="from $49">від $49</b><span data-en="≈ 3 days">≈ 3 дні</span></td>
+      </tr>
+      <tr class="prow">
+        <th scope="row"><h3 data-en="Landing page">Лендинг</h3></th>
+        <td class="pdesc" data-en="Design, a good look on phones, a lead form, setup so the site can be found on Google.">Дизайн, зручний вигляд на телефоні, форма заявки, налаштування, щоб сайт знаходили в Google.</td>
+        <td class="pcell"><small data-en="Standard">Стандартно</small><b>$49–70</b><span data-en="≈ 7 days">≈ 7 днів</span></td>
+        <td class="pcell"><small data-en="Urgent">Терміново</small><b>$70–98</b><span data-en="≈ 3 days">≈ 3 дні</span></td>
+      </tr>
+      <tr class="prow">
+        <th scope="row"><h3 data-en="Website or web app">Сайт або веб-додаток</h3></th>
+        <td class="pdesc" data-en="Several pages, online payments, a customer account area, a panel where you manage orders.">Кілька сторінок, онлайн-оплата, кабінет для клієнтів, панель, де ви керуєте замовленнями.</td>
+        <td class="pcell"><small data-en="Standard">Стандартно</small><b data-en="from $140">від $140</b><span data-en="from 2 weeks">від 2 тижнів</span></td>
+        <td class="pcell"><small data-en="Urgent">Терміново</small><b data-en="from $196">від $196</b><span data-en="by agreement">за домовленістю</span></td>
+      </tr>
+    </tbody>
+    </table>
     <div class="help">
       <img src="assets/team/liubomyr.webp" alt="" width="56" height="56" loading="lazy">
       <p><small data-en="Liubomyr, project manager">Любомир, менеджер проєкту</small><span data-en="Not sure which of these you need? Describe the task and I’ll suggest the simplest option.">Не знаєте, що з цього вам потрібно? Опишіть задачу, і я пораджу найпростіший варіант.</span></p>
@@ -298,7 +307,7 @@
 <section class="sec band" id="process">
   <div class="wrap">
     <div class="head">
-      <h2 data-en="How we work">Як ми працюємо</h2>
+      <h2 data-en="How we build your website or bot">Як ми робимо сайт чи бота</h2>
       <p class="lead" data-en="You always know what stage the project is at and what comes next.">Ви завжди знаєте, на якому етапі проєкт і що буде далі.</p>
     </div>
     <ol class="steps">
@@ -314,7 +323,7 @@
   <div class="wrap">
     <div class="head">
       <h2 data-en="Team">Команда</h2>
-      <p class="lead" data-en="Three people, each responsible for their part of the project.">Троє людей, кожен відповідає за свою частину проєкту.</p>
+      <p class="lead" data-en="μDev (muDev) is a team of three people who build websites, web apps and Telegram bots. Each of us is responsible for our own part of the project.">μDev (muDev) — команда з трьох людей, яка робить сайти, веб-додатки й Telegram-боти. Кожен відповідає за свою частину проєкту.</p>
     </div>
     <ul class="team">
       <li><img src="assets/team/andrii.webp" alt="" width="96" height="96" loading="lazy"><h3 data-en="Andrii">Андрій</h3><p class="role" data-en="Developer">Розробник</p><p data-en="Makes everything work behind the scenes: payments, data storage, connections to other services.">Робить так, щоб усе працювало за лаштунками: оплати, збереження даних, зв’язок з іншими сервісами.</p></li>
@@ -327,7 +336,7 @@
 <section class="sec sec--top0" id="faq">
   <div class="wrap faq">
     <div class="head">
-      <h2 data-en="Questions">Питання</h2>
+      <h2 data-en="Questions about development">Питання про розробку</h2>
       <p data-en="Didn’t find an answer? Message us on Telegram.">Не знайшли відповіді? Напишіть у Telegram.</p>
     </div>
     <div class="qa">
