@@ -235,11 +235,11 @@ html:not(.js) .ocards{position:static;width:auto;display:grid;grid-template-colu
 
 /* team */
 .team{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.team li{background:var(--card);border-radius:20px;padding:28px;display:grid;gap:4px;align-content:start}
+.team li{background:var(--card);border-radius:20px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .team img{width:96px;height:96px;border-radius:28px;background:var(--soft);margin-bottom:16px}
 .team .role{font-size:15px;font-weight:500;color:var(--slate);margin-bottom:12px}
-.team li>p:not(.role){color:var(--slate);font-size:16px}
-.gh{display:inline-flex;align-items:center;gap:8px;width:fit-content;min-height:44px;margin-top:8px;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
+.team li>p:not(.role){color:var(--slate);font-size:16px;margin-bottom:8px}
+.gh{display:inline-flex;align-items:center;gap:8px;width:fit-content;min-height:44px;margin-top:auto;font-size:15px;font-weight:500;text-decoration:none;color:var(--ink)}
 .gh:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* faq */
