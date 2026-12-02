@@ -7,6 +7,18 @@
   };
   var TG = 'https://t.me/mudev_agency';
 
+  /* ---------- reviews marquee (before i18n, so the copies switch language too) ---------- */
+  var rlist = $('#rlist');
+  if (rlist && window.matchMedia && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+    [].slice.call(rlist.children).forEach(function (c) {
+      var k = c.cloneNode(true);
+      k.setAttribute('aria-hidden', 'true');
+      rlist.appendChild(k);
+    });
+    rlist.parentNode.classList.add('is-loop');
+    rlist.parentNode.removeAttribute('tabindex');
+  }
+
   /* ---------- i18n ---------- */
   var nodes = [].slice.call(document.querySelectorAll('[data-en]:not(meta)'));
   nodes.forEach(function (n) { n.dataset.uk = n.innerHTML; });
