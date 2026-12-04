@@ -216,7 +216,7 @@
   <div class="wrap">
     <div class="head head--row">
       <h2 data-en="Products we have launched">Продукти, які ми запустили</h2>
-      <p data-en="4 launches in 2025">4 запуски за 2025 рік</p>
+      <p data-en="5 launches in 2025–2026">5 запусків за 2025–2026 роки</p>
     </div>
     <div class="orbit-wrap">
       <div class="orbit" id="orbit">
@@ -239,7 +239,7 @@
           <a class="btn btn--ghost btn--sm" href="https://sprotrade.mudev.agency" target="_blank" rel="noopener" data-en="Open SproTrade">Відкрити SproTrade</a>
         </article>
         <article class="ocard" data-id="crm">
-          <p class="kicker" data-en="Web app">Веб-додаток</p>
+          <p class="kicker" data-en="Web app, launched: &lt;time datetime=&quot;2026-10&quot;&gt;October 2026&lt;/time&gt;">Веб-додаток, запуск: <time datetime="2026-10">жовтень 2026</time></p>
           <h3 data-en="CRM system">CRM-система</h3>
           <p class="d" data-en="All leads in one place: a funnel from request to purchase, statuses, reminders for managers, channel analytics and Excel export.">Усі ліди в одному місці: воронка від заявки до покупки, статуси, нагадування менеджерам, аналітика за каналами й вивантаження в Excel.</p>
           <a class="btn btn--ghost btn--sm" href="assets/works/democrm.webp" data-shot data-en="View the screen">Подивитися екран</a>
@@ -426,11 +426,14 @@
 </footer>
 <dialog class="shot band" id="shot" aria-labelledby="shot-title">
   <div class="shot__bar">
-    <p id="shot-title" data-en="CRM system: analytics screen, demo data">CRM-система: екран аналітики, демонстраційні дані</p>
-    <form method="dialog"><button class="tool" type="submit" autofocus><span aria-hidden="true">✕</span><span class="sr" data-en="Close">Закрити</span></button></form>
+    <p id="shot-title" tabindex="-1" autofocus data-en="CRM system: analytics screen, demo data">CRM-система: екран аналітики, демонстраційні дані</p>
+    <form method="dialog"><button class="tool" type="submit"><span aria-hidden="true">✕</span><span class="sr" data-en="Close">Закрити</span></button></form>
   </div>
   <div class="shot__view" tabindex="0">
-    <img src="assets/works/democrm.webp" alt="DemoCRM: воронка від заявки до покупки, нові ліди по днях і таблиця каналів" width="2880" height="2874" loading="lazy">
+    <picture>
+      <source media="(max-width:699px)" srcset="assets/works/democrm-mobile.webp" width="1080" height="4323">
+      <img src="assets/works/democrm.webp" alt="DemoCRM: воронка від заявки до покупки, нові ліди по днях і таблиця каналів" width="2880" height="2874" loading="lazy">
+    </picture>
   </div>
 </dialog>
 <script src="script.js"></script>

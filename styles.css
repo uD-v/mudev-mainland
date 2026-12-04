@@ -181,6 +181,7 @@ html:not(.js) .ocards{position:static;width:auto;display:grid;grid-template-colu
 .shot::backdrop{background:rgba(0,0,0,.75)}
 html:has(.shot[open]){overflow:hidden}
 .shot__bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 20px;font-size:15px;font-weight:500}
+.shot__bar p:focus{outline:none}
 .shot__view{overflow:auto;min-height:0;overscroll-behavior:contain;background:#F4F5F8}
 .shot__view img{width:100%;height:auto}
 
@@ -375,8 +376,6 @@ html:has(.shot[open]){overflow:hidden}
   .orbit{height:min(82vw,520px);margin-inline:-20px}
   .orbit .planet{--p:clamp(88px,26vw,160px)}
   .sat{--ic:54px}
-  /* keep the screen readable on phones: pan sideways instead of shrinking */
-  .shot__view img{width:900px;max-width:none}
 }
 @media (max-width:420px){
   .proof{gap:16px}
