@@ -127,6 +127,7 @@
     sp: '<svg viewBox="0 0 24 24" fill="none" stroke="#3BE37A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg>',
     pc: '<svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-20 12 12)"/></svg>',
     s1: '1%',
+    crm: '<svg viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M6 10h12M9 15h6M11 20h2"/></svg>',
     sm: '<svg viewBox="0 0 24 24" fill="#FFFFFF"><path d="M2.5 11.3 21.5 3.5l-3.5 17-5.8-4.4-3.2 3 .5-5.1 7.9-7.2-10 6.3z"/></svg>'
   };
   /* text of every product lives in the HTML (#ocards), so crawlers see it without JS;
@@ -136,7 +137,8 @@
     { id: 'sp', ring: 0, a: 192, glow: 'rgba(59,227,122,.5)' },
     { id: 'next', ring: 0, a: 292, next: true },
     { id: 's1', ring: 1, a: 100, glow: 'rgba(255,255,255,.45)' },
-    { id: 'sm', ring: 1, a: 325, glow: 'rgba(139,124,246,.55)' }
+    { id: 'sm', ring: 1, a: 325, glow: 'rgba(139,124,246,.55)' },
+    { id: 'crm', ring: 1, a: 212, glow: 'rgba(255,210,63,.5)', shot: true }
   ];
   var orbitEl = $('#orbit'), ocards = $('#ocards'), sats = [], sel = 0, hover = false;
   var cardOf = function (p) { return ocards.querySelector('[data-id="' + p.id + '"]'); };
@@ -161,6 +163,19 @@
   if (orbitEl) {
     var rings = $('#rings'), ells = rings.querySelectorAll('ellipse'), planetEl = orbitEl.querySelector('.planet');
     var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    /* the CRM opens its screen in a dialog; without <dialog> support the link opens the image itself */
+    var shot = $('#shot'), canShot = !!(shot && shot.showModal);
+    var openShot = function () {
+      if (!canShot || shot.open) return;
+      shot.showModal();
+      shot.querySelector('.shot__view').scrollTo(0, 0);
+    };
+    if (canShot) {
+      ocards.querySelector('[data-shot]').addEventListener('click', function (e) { e.preventDefault(); openShot(); });
+      shot.addEventListener('click', function (e) { if (e.target === shot) shot.close(); });
+      /* focus returns to the satellite on close; don't leave the orbit paused */
+      shot.addEventListener('close', function () { hover = false; });
+    }
     var selectSat = function (i) {
       if (i === sel) return;
       sel = i;
@@ -178,7 +193,8 @@
       b.addEventListener('mouseleave', function () { hover = false; });
       b.addEventListener('focus', function () { hover = true; selectSat(i); });
       b.addEventListener('blur', function () { hover = false; });
-      b.addEventListener('click', function () { selectSat(i); });
+      b.addEventListener('click', function () { selectSat(i); if (p.shot) openShot(); });
+      if (p.shot) b.setAttribute('aria-haspopup', 'dialog');
       orbitEl.appendChild(b);
       sats.push(b);
     });
@@ -210,7 +226,7 @@
       sats.forEach(function (s, i) {
         var p = ORBIT[i], r = g.r[p.ring], ang = p.a * Math.PI / 180 + rot[p.ring];
         var tx = g.cx + r.rx * Math.cos(ang), ty = g.cy + r.ry * Math.sin(ang);
-        var sp = Math.min(Math.max((spawn - i * 0.1) / 0.6, 0), 1), e = 1 - Math.pow(1 - sp, 3);
+        var sp = Math.min(Math.max((spawn - i * 0.08) / 0.6, 0), 1), e = 1 - Math.pow(1 - sp, 3);
         var depth = (Math.sin(ang) + 1) / 2, sc = (0.78 + depth * 0.22) * (0.4 + 0.6 * e);
         var half = s.firstChild.offsetWidth / 2;
         s.style.transformOrigin = half + 'px 50%';
