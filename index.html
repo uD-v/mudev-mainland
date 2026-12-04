@@ -236,13 +236,16 @@
           <h3>SproTrade</h3>
           <p class="d" data-en="A trading education platform inside Telegram: step-by-step courses, an AI assistant and automatic access to the private community after payment.">Навчальна платформа з трейдингу всередині Telegram: курси модуль за модулем, AI-помічник і автоматичний доступ до закритої спільноти після оплати.</p>
           <ul class="tags"><li>Python</li><li>Django</li><li>React</li></ul>
-          <a class="btn btn--ghost btn--sm" href="https://sprotrade.mudev.agency" target="_blank" rel="noopener" data-en="Open SproTrade">Відкрити SproTrade</a>
+          <div class="ocard__actions">
+            <a class="btn btn--ghost btn--sm" href="assets/works/sprotrade-1.webp" data-shot="shot-sp" data-en="View the screens">Подивитися екрани</a>
+            <a class="btn btn--ghost btn--sm" href="https://sprotrade.mudev.agency" target="_blank" rel="noopener" data-en="Open SproTrade">Відкрити SproTrade</a>
+          </div>
         </article>
         <article class="ocard" data-id="crm">
           <p class="kicker" data-en="Web app, launched: &lt;time datetime=&quot;2026-10&quot;&gt;October 2026&lt;/time&gt;">Веб-додаток, запуск: <time datetime="2026-10">жовтень 2026</time></p>
           <h3 data-en="CRM system">CRM-система</h3>
           <p class="d" data-en="All leads in one place: a funnel from request to purchase, statuses, reminders for managers, channel analytics and Excel export.">Усі ліди в одному місці: воронка від заявки до покупки, статуси, нагадування менеджерам, аналітика за каналами й вивантаження в Excel.</p>
-          <a class="btn btn--ghost btn--sm" href="assets/works/democrm.webp" data-shot data-en="View the screen">Подивитися екран</a>
+          <a class="btn btn--ghost btn--sm" href="assets/works/democrm.webp" data-shot="shot" data-en="View the screen">Подивитися екран</a>
         </article>
         <article class="ocard" data-id="next">
           <p class="kicker" data-en="Next launch">Наступний запуск</p>
@@ -434,6 +437,22 @@
       <source media="(max-width:699px)" srcset="assets/works/democrm-mobile.webp" width="1080" height="4323">
       <img src="assets/works/democrm.webp" alt="DemoCRM: воронка від заявки до покупки, нові ліди по днях і таблиця каналів" width="2880" height="2874" loading="lazy">
     </picture>
+  </div>
+</dialog>
+<dialog class="shot shot--phone band" id="shot-sp" aria-labelledby="shot-sp-title">
+  <div class="shot__bar">
+    <p id="shot-sp-title" tabindex="-1" autofocus data-en="SproTrade: app screens">SproTrade: екрани застосунку</p>
+    <form method="dialog"><button class="tool" type="submit"><span aria-hidden="true">✕</span><span class="sr" data-en="Close">Закрити</span></button></form>
+  </div>
+  <div class="shot__view slides">
+    <img src="assets/works/sprotrade-1.webp" alt="SproTrade: головна зі списком курсів" width="750" height="1544" loading="lazy">
+    <img src="assets/works/sprotrade-2.webp" alt="SproTrade: сторінка курсу з програмою" width="750" height="1544" loading="lazy">
+    <img src="assets/works/sprotrade-3.webp" alt="SproTrade: AI-бот, вибір валютної пари й таймфрейму" width="750" height="1544" loading="lazy">
+  </div>
+  <div class="shot__nav">
+    <button class="tool" type="button" data-step="-1"><span aria-hidden="true">←</span><span class="sr" data-en="Previous screen">Попередній екран</span></button>
+    <span class="shot__count" aria-live="polite">1 / 3</span>
+    <button class="tool" type="button" data-step="1"><span aria-hidden="true">→</span><span class="sr" data-en="Next screen">Наступний екран</span></button>
   </div>
 </dialog>
 <script src="script.js"></script>

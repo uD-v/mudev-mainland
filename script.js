@@ -138,7 +138,7 @@
     { id: 'next', ring: 0, a: 292, next: true },
     { id: 's1', ring: 1, a: 100, glow: 'rgba(255,255,255,.45)' },
     { id: 'sm', ring: 1, a: 325, glow: 'rgba(139,124,246,.55)' },
-    { id: 'crm', ring: 1, a: 212, glow: 'rgba(255,210,63,.5)', shot: true }
+    { id: 'crm', ring: 1, a: 212, glow: 'rgba(255,210,63,.5)' }
   ];
   var orbitEl = $('#orbit'), ocards = $('#ocards'), sats = [], sel = 0, hover = false;
   var cardOf = function (p) { return ocards.querySelector('[data-id="' + p.id + '"]'); };
@@ -163,18 +163,49 @@
   if (orbitEl) {
     var rings = $('#rings'), ells = rings.querySelectorAll('ellipse'), planetEl = orbitEl.querySelector('.planet');
     var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* the CRM opens its screen in a dialog; without <dialog> support the link opens the image itself */
-    var shot = $('#shot'), canShot = !!(shot && shot.showModal);
-    var openShot = function () {
-      if (!canShot || shot.open) return;
-      shot.showModal();
-      shot.querySelector('.shot__view').scrollTo(0, 0);
+    /* product screens open in a dialog; without <dialog> support the links open the image itself */
+    var canShot = !!(window.HTMLDialogElement && HTMLDialogElement.prototype.showModal);
+    var openShot = function (id) {
+      var d = $('#' + id);
+      if (!canShot || !d || d.open) return;
+      d.showModal();
+      d.querySelector('.shot__view').scrollTo(0, 0);
     };
     if (canShot) {
-      ocards.querySelector('[data-shot]').addEventListener('click', function (e) { e.preventDefault(); openShot(); });
-      shot.addEventListener('click', function (e) { if (e.target === shot) shot.close(); });
-      /* focus returns to the satellite on close; don't leave the orbit paused */
-      shot.addEventListener('close', function () { hover = false; });
+      [].forEach.call(ocards.querySelectorAll('[data-shot]'), function (a) {
+        a.addEventListener('click', function (e) { e.preventDefault(); openShot(a.dataset.shot); });
+      });
+      [].forEach.call(document.querySelectorAll('.shot'), function (d) {
+        d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+        /* focus returns to the satellite on close; don't leave the orbit paused */
+        d.addEventListener('close', function () { hover = false; });
+
+        /* slider: native swipe with scroll snap, buttons and arrow keys on top */
+        var nav = d.querySelector('.shot__nav');
+        if (!nav) return;
+        var view = d.querySelector('.shot__view'), count = nav.querySelector('.shot__count');
+        var total = view.children.length, prev = nav.querySelector('[data-step="-1"]'), next = nav.querySelector('[data-step="1"]');
+        var index = function () { return view.clientWidth ? Math.round(view.scrollLeft / view.clientWidth) : 0; };
+        var sync = function () {
+          var i = index();
+          count.textContent = (i + 1) + ' / ' + total;
+          prev.setAttribute('aria-disabled', String(i <= 0));
+          next.setAttribute('aria-disabled', String(i >= total - 1));
+        };
+        var go = function (step) {
+          var i = Math.min(Math.max(index() + step, 0), total - 1);
+          view.scrollTo({ left: i * view.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+        };
+        prev.addEventListener('click', function () { go(-1); });
+        next.addEventListener('click', function () { go(1); });
+        view.addEventListener('scroll', sync, { passive: true });
+        d.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault();
+          go(e.key === 'ArrowLeft' ? -1 : 1);
+        });
+        sync();
+      });
     }
     var selectSat = function (i) {
       if (i === sel) return;
@@ -193,8 +224,7 @@
       b.addEventListener('mouseleave', function () { hover = false; });
       b.addEventListener('focus', function () { hover = true; selectSat(i); });
       b.addEventListener('blur', function () { hover = false; });
-      b.addEventListener('click', function () { selectSat(i); if (p.shot) openShot(); });
-      if (p.shot) b.setAttribute('aria-haspopup', 'dialog');
+      b.addEventListener('click', function () { selectSat(i); });
       orbitEl.appendChild(b);
       sats.push(b);
     });
