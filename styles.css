@@ -160,7 +160,6 @@ html:not(.js) .ocards{position:static;width:auto;display:grid;grid-template-colu
 .ocard h3{font-size:24px}
 .ocard .d{color:var(--slate);font-size:16px;line-height:1.5}
 .ocard .btn{margin-top:4px}
-.ocard__actions{display:flex;flex-wrap:wrap;gap:0 8px}
 .orbit__hint{color:var(--slate);font-size:14px;margin-top:20px}
 .hint-touch{display:none}
 @media (hover:none){.hint-hover{display:none}.hint-touch{display:inline}}
