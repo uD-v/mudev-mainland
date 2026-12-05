@@ -57,6 +57,10 @@ h3{font-size:24px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
 .nav{display:flex;align-items:center;gap:32px;height:72px}
 .brand{font-weight:700;font-size:26px;letter-spacing:-.04em;text-decoration:none;margin-right:auto;white-space:nowrap}
 .brand--sm{font-size:18px;margin:0}
+/* Santa hat on the header μ; html.xmas is set in <head> from 1 December to 7 January */
+.xmas .header .brand .mu{position:relative;display:inline-block}
+.xmas .header .brand .mu::after{content:"";position:absolute;left:-7px;top:-3px;width:24px;height:19px;pointer-events:none;transform:rotate(-8deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 26'%3E%3Cpath fill='%23D92D20' d='M28 20C27.500 10 23 3 16.500 3C9.500 3 4.500 8 3.800 16L8 16.500C8.500 13.500 9.500 11.800 11.200 11C9.800 13.500 9 16.500 9 20Z'/%3E%3Cpath fill='%23A51E16' d='M8 16.500C8.500 13.500 9.500 11.800 11.200 11C9.800 13.500 9 16.500 9 20L8 18.500Z'/%3E%3Crect fill='%23fff' x='7' y='18' width='24' height='6.500' rx='3.200'/%3E%3Ccircle fill='%23fff' cx='5.500' cy='17' r='3.800'/%3E%3C/svg%3E") no-repeat center/contain}
 .menu{display:flex;gap:32px}
 .menu a{text-decoration:none;font-size:15px;font-weight:500}
 .menu a:hover{text-decoration:underline;text-underline-offset:6px}
