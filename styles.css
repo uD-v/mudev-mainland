@@ -53,7 +53,7 @@ h3{font-size:24px;font-weight:600;line-height:1.25;letter-spacing:-.02em}
 .btn--full{width:100%}
 
 /* ---------- header ---------- */
-.header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.header{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:32px;height:72px}
 .brand{font-weight:700;font-size:26px;letter-spacing:-.04em;text-decoration:none;margin-right:auto;white-space:nowrap}
 .brand--sm{font-size:18px;margin:0}
