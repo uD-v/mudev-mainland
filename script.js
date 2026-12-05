@@ -301,6 +301,97 @@
     setTimeout(start, 1500);
   }
 
+  /* ---------- holiday snow (html.xmas): falls in the hero and the orbit section, piles up on the planet ---------- */
+  var winter = root.classList.contains('xmas');
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* runs step(seconds) every frame, only while el is on screen */
+  function whileSeen(el, step) {
+    var prevT = 0, running = false, seen = !('IntersectionObserver' in window);
+    var frame = function (t) {
+      if (!seen) { running = false; prevT = 0; return; }
+      var dt = prevT ? Math.min(t - prevT, 50) / 1000 : 0; prevT = t;
+      if (step(dt) !== false) requestAnimationFrame(frame);
+    };
+    var run = function () { if (!running) { running = true; requestAnimationFrame(frame); } };
+    if (seen) run();
+    else new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; if (seen) run(); }).observe(el);
+  }
+
+  /* flakes on a canvas placed behind the section content */
+  function snowfall(section) {
+    var sky = document.createElement('canvas'), ctx = sky.getContext('2d');
+    sky.className = 'snow';
+    sky.setAttribute('aria-hidden', 'true');
+    section.insertBefore(sky, section.querySelector('.wrap'));
+    var flakes = [], sw = 0, sh = 0;
+    var fit = function () {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      sw = section.clientWidth; sh = section.clientHeight;
+      sky.width = sw * dpr; sky.height = sh * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(Math.round(sw * sh / 9000), 110);
+      flakes = [];
+      for (var i = 0; i < count; i++) {
+        var near = Math.random();
+        flakes.push({ x: Math.random() * sw, y: Math.random() * sh, r: 0.8 + near * 1.9,
+          v: 14 + near * 26, a: 0.25 + near * 0.5, p: Math.random() * 6.28 });
+      }
+    };
+    fit();
+    /* phones fire resize when the address bar hides: re-seed only if the section really changed */
+    addEventListener('resize', function () { if (section.clientWidth !== sw || section.clientHeight !== sh) fit(); });
+    whileSeen(section, function (dt) {
+      ctx.clearRect(0, 0, sw, sh);
+      ctx.fillStyle = '#fff';
+      flakes.forEach(function (f) {
+        f.y += f.v * dt; f.p += dt;
+        f.x += Math.sin(f.p) * 8 * dt;
+        if (f.y > sh + 4) { f.y = -4; f.x = Math.random() * sw; }
+        ctx.globalAlpha = f.a;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.2832); ctx.fill();
+      });
+    });
+  }
+
+  /* snow cap on the planet, in a 100×100 box; k goes from 0 (bare) to 1 (full) */
+  function capPath(k) {
+    var side = (20 + 46 * k) * Math.PI / 180, thick = 7 * k;
+    var half = 50 * Math.sin(side), endY = 50 - 50 * Math.cos(side), midY = 2 + 19 * k;
+    var pts = [], i, u;
+    for (i = 0; i <= 40; i++) { /* top: just above the sphere, left to right */
+      u = i / 20 - 1;
+      var r = 50 + thick * Math.cos(u * Math.PI / 2) * (1 + 0.12 * Math.sin(u * 11));
+      pts.push((50 + r * Math.sin(u * side)).toFixed(2) + ' ' + (50 - r * Math.cos(u * side)).toFixed(2));
+    }
+    for (i = 40; i >= 0; i--) { /* lower edge: soft uneven line, right to left */
+      u = i / 20 - 1;
+      var wave = (Math.sin(u * 8 + 1) * 2.2 + Math.sin(u * 17) * 0.9) * k * (1 - u * u);
+      pts.push((50 + half * u).toFixed(2) + ' ' + (midY + (endY - midY) * u * u * u * u + wave).toFixed(2));
+    }
+    return 'M' + pts.join('L') + 'Z';
+  }
+
+  if (winter) {
+    var planet = $('.planet');
+    if (planet) {
+      planet.insertAdjacentHTML('beforeend', '<svg class="snowcap" viewBox="0 0 100 100" focusable="false"><path/></svg>');
+      var cap = planet.querySelector('.snowcap path'), piled = calm ? 1 : 0;
+      var pile = function () {
+        cap.setAttribute('d', capPath(piled));
+        cap.style.opacity = Math.min(piled * 8, 1);
+      };
+      pile();
+      /* about 40 seconds of watching to a full cap */
+      if (!calm) whileSeen($('#orbit'), function (dt) {
+        piled = Math.min(piled + dt / 40, 1);
+        pile();
+        return piled < 1;
+      });
+    }
+    if (!calm) [].forEach.call(document.querySelectorAll('.hero, .works'), snowfall);
+  }
+
   /* ---------- contact form ---------- */
   var form = $('#form');
   if (form) {
