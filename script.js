@@ -354,32 +354,51 @@
     });
   }
 
-  /* snow cap on the planet, in a 100×100 box; k goes from 0 (bare) to 1 (full) */
+  /* snow layer on the planet, in a 100×100 box. It lies on the surface and thickens:
+     k = 0 is bare, k = 1 is the full cap */
   function capPath(k) {
-    var side = (20 + 46 * k) * Math.PI / 180, thick = 7 * k;
-    var half = 50 * Math.sin(side), endY = 50 - 50 * Math.cos(side), midY = 2 + 19 * k;
-    var pts = [], i, u;
-    for (i = 0; i <= 40; i++) { /* top: just above the sphere, left to right */
+    var side = 66 * Math.PI / 180, half = 50 * Math.sin(side), endY = 50 - 50 * Math.cos(side), midY = 21;
+    var top = [], bottom = [], i, u;
+    /* moves a point of the full cap towards the spot on the sphere it grew from */
+    var grow = function (sx, sy, x, y) { return (sx + (x - sx) * k).toFixed(2) + ' ' + (sy + (y - sy) * k).toFixed(2); };
+    for (i = 0; i <= 40; i++) {
       u = i / 20 - 1;
-      var r = 50 + thick * Math.cos(u * Math.PI / 2) * (1 + 0.12 * Math.sin(u * 11));
-      pts.push((50 + r * Math.sin(u * side)).toFixed(2) + ' ' + (50 - r * Math.cos(u * side)).toFixed(2));
+      var sin = Math.sin(u * side), cos = Math.cos(u * side);
+      var r = 50 + 7 * Math.cos(u * Math.PI / 2) * (0.75 + 0.35 * Math.abs(Math.sin(u * 7 + 0.6)) + 0.12 * Math.abs(Math.sin(u * 19)));
+      top.push(grow(50 + 50 * sin, 50 - 50 * cos, 50 + r * sin, 50 - r * cos));
+      var x = 50 + half * u, surface = 50 - Math.sqrt(2500 - (x - 50) * (x - 50));
+      var wave = (Math.abs(Math.sin(u * 8 + 1)) * 3.4 + Math.abs(Math.sin(u * 17)) * 1.4 - 2.4) * (1 - u * u);
+      bottom.unshift(grow(x, surface, x, midY + (endY - midY) * u * u * u * u + wave));
     }
-    for (i = 40; i >= 0; i--) { /* lower edge: soft uneven line, right to left */
-      u = i / 20 - 1;
-      var wave = (Math.sin(u * 8 + 1) * 2.2 + Math.sin(u * 17) * 0.9) * k * (1 - u * u);
-      pts.push((50 + half * u).toFixed(2) + ' ' + (midY + (endY - midY) * u * u * u * u + wave).toFixed(2));
-    }
-    return 'M' + pts.join('L') + 'Z';
+    return 'M' + top.concat(bottom).join('L') + 'Z';
   }
 
   if (winter) {
     var planet = $('.planet');
     if (planet) {
-      planet.insertAdjacentHTML('beforeend', '<svg class="snowcap" viewBox="0 0 100 100" focusable="false"><path/></svg>');
+      /* the filter builds a height map (rounded rim plus drifts), lights it, tints the shadows blue and adds sparkles */
+      planet.insertAdjacentHTML('beforeend', '<svg class="snowcap" viewBox="0 0 100 100" focusable="false"><defs>' +
+        '<filter id="snow-grain" x="-20%" y="-30%" width="140%" height="170%" color-interpolation-filters="sRGB">' +
+        '<feTurbulence type="fractalNoise" baseFrequency=".3" numOctaves="2" seed="8" result="edge"/>' +
+        '<feDisplacementMap in="SourceGraphic" in2="edge" scale=".8" xChannelSelector="R" yChannelSelector="G" result="shape"/>' +
+        '<feGaussianBlur in="shape" stdDeviation="3.2" result="puff"/>' +
+        '<feTurbulence type="fractalNoise" baseFrequency=".085" numOctaves="3" seed="3" result="drift"/>' +
+        '<feComposite in="puff" in2="drift" operator="arithmetic" k2=".6" k3=".55" result="height"/>' +
+        '<feDiffuseLighting in="height" surfaceScale="9" diffuseConstant="1.12" lighting-color="#fff" result="light"><feDistantLight azimuth="250" elevation="50"/></feDiffuseLighting>' +
+        '<feComponentTransfer in="light" result="tint"><feFuncR type="linear" slope=".5" intercept=".55"/><feFuncG type="linear" slope=".46" intercept=".59"/><feFuncB type="linear" slope=".34" intercept=".71"/></feComponentTransfer>' +
+        '<feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5" result="fine"/>' +
+        '<feColorMatrix in="fine" type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4 0 0 0 -2.3" result="sparkle"/>' +
+        '<feBlend in="tint" in2="sparkle" mode="screen" result="lit"/>' +
+        '<feComposite in="lit" in2="shape" operator="in"/>' +
+        '</filter></defs><path filter="url(#snow-grain)"/></svg>');
       var cap = planet.querySelector('.snowcap path'), piled = calm ? 1 : 0;
+      var drawn = -1;
       var pile = function () {
+        var level = Math.round(piled * 100);
+        if (level === drawn) return;
+        drawn = level;
         cap.setAttribute('d', capPath(piled));
-        cap.style.opacity = Math.min(piled * 8, 1);
+        cap.style.opacity = Math.min(piled * 12, 1);
       };
       pile();
       /* about 40 seconds of watching to a full cap */
