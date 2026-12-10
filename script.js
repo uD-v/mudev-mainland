@@ -128,7 +128,8 @@
     pc: '<svg viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="2"><circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-20 12 12)"/></svg>',
     s1: '1%',
     crm: '<svg viewBox="0 0 24 24" fill="none" stroke="#FFD23F" stroke-width="2" stroke-linecap="round"><path d="M3 5h18M6 10h12M9 15h6M11 20h2"/></svg>',
-    sm: '<svg viewBox="0 0 24 24" fill="#FFFFFF"><path d="M2.5 11.3 21.5 3.5l-3.5 17-5.8-4.4-3.2 3 .5-5.1 7.9-7.2-10 6.3z"/></svg>'
+    sm: '<svg viewBox="0 0 24 24" fill="#FFFFFF"><path d="M2.5 11.3 21.5 3.5l-3.5 17-5.8-4.4-3.2 3 .5-5.1 7.9-7.2-10 6.3z"/></svg>',
+    um: ''
   };
   /* text of every product lives in the HTML (#ocards), so crawlers see it without JS;
      here only the orbit geometry and colours */
@@ -136,6 +137,7 @@
     { id: 'pc', ring: 0, a: 62, glow: 'rgba(255,170,50,.55)' },
     { id: 'sp', ring: 0, a: 192, glow: 'rgba(59,227,122,.5)' },
     { id: 'next', ring: 0, a: 292, next: true },
+    { id: 'um', ring: 0, a: 357, glow: 'rgba(36,129,204,.6)' },
     { id: 's1', ring: 1, a: 100, glow: 'rgba(255,255,255,.45)' },
     { id: 'sm', ring: 1, a: 325, glow: 'rgba(139,124,246,.55)' },
     { id: 'crm', ring: 1, a: 212, glow: 'rgba(255,210,63,.5)' }
@@ -146,7 +148,7 @@
   function renderOrbitCard(swap) {
     if (!ocards || !sats.length) return;
     sats.forEach(function (s, i) {
-      var c = cardOf(ORBIT[i]), name = c.querySelector('h3').textContent, time = c.querySelector('time');
+      var c = cardOf(ORBIT[i]), name = c.querySelector('h3').textContent, time = c.querySelector('time, .when');
       s.querySelector('b').textContent = name;
       s.querySelector('small').textContent = time ? time.textContent : c.querySelector('.kicker').textContent;
       s.setAttribute('aria-label', name + ', ' + c.querySelector('.kicker').textContent);
